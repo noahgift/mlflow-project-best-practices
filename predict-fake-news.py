@@ -24,9 +24,11 @@ def score_model(dataset):
         if isinstance(dataset, pd.DataFrame)
         else create_tf_serving_json(dataset)
     )
-    response = requests.request(method="POST", headers=headers, url=url, json=data_json)
+    response = requests.request(
+        method="POST", headers=headers, url=url, json=data_json, timeout=60
+    )
     if response.status_code != 200:
-        raise Exception(
+        raise RuntimeError(
             f"Request failed with status {response.status_code}, {response.text}"
         )
     return response.json()
